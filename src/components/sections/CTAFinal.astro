@@ -1,0 +1,60 @@
+---
+import Icon from '../ui/Icon.astro';
+import { siteConfig } from '../../data/siteConfig';
+---
+
+<section id="cta" class="section-padding relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-secondary via-[#3a4878] to-[#2d3a63] -z-10"></div>
+
+  <div class="absolute inset-0 opacity-[0.08] -z-10" style="background-image: linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px); background-size: 56px 56px;"></div>
+
+  <div class="absolute -top-24 -left-20 w-96 h-96 bg-accent/25 rounded-full blur-3xl -z-10"></div>
+  <div class="absolute -bottom-24 -right-20 w-[28rem] h-[28rem] bg-white/10 rounded-full blur-3xl -z-10"></div>
+
+  <div class="container-custom relative">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full mb-7 animate-on-scroll">
+        <span class="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+        <span class="text-white/90 text-xs font-medium tracking-wider uppercase">Reservas abiertas</span>
+      </div>
+
+      <h2 class="heading-2 text-white mb-6 animate-on-scroll stagger-1 drop-shadow-sm">
+        ¿Listo para mejorar
+        <span class="text-accent italic font-medium">tu visión?</span>
+      </h2>
+
+      <p class="text-white/80 text-lg mb-9 leading-relaxed animate-on-scroll stagger-2">
+        Reservá tu turno y comenzá a cuidar tu salud visual con los mejores profesionales de Mendoza.
+        Tu primera consulta nunca fue tan fácil.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4 animate-on-scroll stagger-3">
+        <a href={siteConfig.whatsapp.link} class="btn-primary">
+          <Icon name="lucide:message-circle" class="w-5 h-5" />
+          Reservá por WhatsApp
+        </a>
+        <a
+          href="#contacto"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border-1.5 border-white/40 text-white font-medium hover:bg-white hover:text-secondary hover:-translate-y-0.5 transition-all"
+        >
+          Ver ubicaciones
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-8 mt-12 pt-12 border-t border-white/10 animate-on-scroll stagger-4">
+        <div class="flex items-center gap-2 text-white/80 text-sm">
+          <Icon name="lucide:shield-check" class="w-4 h-4 text-accent" />
+          <span>Profesionales certificados</span>
+        </div>
+        <div class="flex items-center gap-2 text-white/80 text-sm">
+          <Icon name="lucide:clock" class="w-4 h-4 text-accent" />
+          <span>Respuesta inmediata</span>
+        </div>
+        <div class="flex items-center gap-2 text-white/80 text-sm">
+          <Icon name="lucide:award" class="w-4 h-4 text-accent" />
+          <span>Garantía total</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

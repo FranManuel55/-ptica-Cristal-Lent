@@ -1,0 +1,20 @@
+---
+interface Props {
+  variant?: 'h1' | 'h2' | 'h3' | 'h4';
+  class?: string;
+}
+
+const { variant = 'h2', class: className = '' } = Astro.props;
+
+const Tag = variant;
+const classes = {
+  h1: 'heading-1',
+  h2: 'heading-2',
+  h3: 'heading-3',
+  h4: 'text-xl font-semibold text-secondary',
+}[variant];
+---
+
+<Tag class={`${classes} ${className}`}>
+  <slot />
+</Tag>

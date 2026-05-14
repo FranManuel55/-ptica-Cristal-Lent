@@ -1,0 +1,97 @@
+---
+import Icon from '../ui/Icon.astro';
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../../data/siteConfig';
+
+const faqData = await getCollection('faq');
+const faqs = faqData.sort((a, b) => (a.data.order || 99) - (b.data.order || 99));
+---
+
+<section id="faq" class="section-padding bg-white relative overflow-hidden">
+  <div class="blob top-20 right-[-6rem] w-72 h-72 bg-accent/8"></div>
+  <div class="blob bottom-20 left-[-6rem] w-72 h-72 bg-primary/40"></div>
+
+  <div class="container-custom relative">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="eyebrow eyebrow-centered animate-on-scroll justify-center">
+          Preguntas frecuentes
+        </span>
+        <h2 class="heading-2 mt-5 mb-4 animate-on-scroll stagger-1">
+          ¿Tenés dudas?
+        </h2>
+        <p class="text-neutral-600 text-lg animate-on-scroll stagger-2">
+          Respondemos las consultas más comunes sobre nuestros servicios.
+        </p>
+      </div>
+
+      <div class="space-y-3" id="faq-accordion">
+        {faqs.map((item, index) => (
+          <div
+            class="faq-item animate-on-scroll bg-white rounded-2xl border border-primary/40 hover:border-accent/40 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden"
+            style={`transition-delay: ${index * 50}ms`}
+          >
+            <button
+              type="button"
+              class="faq-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left"
+              aria-expanded="false"
+            >
+              <span class="font-semibold text-secondary text-base sm:text-lg pr-2">{item.data.question}</span>
+              <span class="faq-icon-wrap w-9 h-9 rounded-full bg-accent/10 flex items-center justify-center shrink-0 transition-all duration-300">
+                <Icon name="lucide:chevron-down" class="faq-icon w-5 h-5 text-accent transition-transform duration-300" />
+              </span>
+            </button>
+            <div class="faq-content hidden">
+              <div class="px-5 sm:px-6 pb-6 -mt-1 text-neutral-600 leading-relaxed">
+                <div class="h-px bg-gradient-to-r from-accent/20 via-accent/10 to-transparent mb-4"></div>
+                {item.data.answer}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="text-center mt-12 animate-on-scroll">
+        <p class="text-neutral-600 mb-4">¿No encontraste lo que buscabas?</p>
+        <a href={siteConfig.whatsapp.link} class="btn-primary">
+          <Icon name="lucide:message-circle" class="w-5 h-5" />
+          Preguntanos por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.faq-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const content = trigger.nextElementSibling as HTMLElement | null;
+      const icon = trigger.querySelector('.faq-icon') as HTMLElement | null;
+      const iconWrap = trigger.querySelector('.faq-icon-wrap') as HTMLElement | null;
+      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+      document.querySelectorAll<HTMLButtonElement>('.faq-trigger').forEach((t) => {
+        t.setAttribute('aria-expanded', 'false');
+        const c = t.nextElementSibling as HTMLElement | null;
+        const i = t.querySelector('.faq-icon') as HTMLElement | null;
+        const iw = t.querySelector('.faq-icon-wrap') as HTMLElement | null;
+        c?.classList.add('hidden');
+        i?.classList.remove('rotate-180');
+        iw?.classList.remove('bg-accent', 'text-white');
+        iw?.classList.add('bg-accent/10');
+        i?.classList.remove('text-white');
+        i?.classList.add('text-accent');
+      });
+
+      if (!isExpanded) {
+        trigger.setAttribute('aria-expanded', 'true');
+        content?.classList.remove('hidden');
+        icon?.classList.add('rotate-180');
+        iconWrap?.classList.remove('bg-accent/10');
+        iconWrap?.classList.add('bg-accent');
+        icon?.classList.remove('text-accent');
+        icon?.classList.add('text-white');
+      }
+    });
+  });
+</script>

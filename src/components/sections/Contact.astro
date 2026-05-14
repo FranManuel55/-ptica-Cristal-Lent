@@ -1,0 +1,113 @@
+---
+import Icon from '../ui/Icon.astro';
+import { siteConfig } from '../../data/siteConfig';
+
+const mapsEmbedUrl1 = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3348.7!2d${siteConfig.locations[0].coordinates.lng}!3d${siteConfig.locations[0].coordinates.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzLCsDUzJzI5LjciUyA2OMKwNTAnMjQuMiJX!5e0!3m2!1ses!2sar!4v1620000000000!5m2!1ses!2sar`;
+
+const mapsEmbedUrl2 = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3348.7!2d${siteConfig.locations[1].coordinates.lng}!3d${siteConfig.locations[1].coordinates.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDAwJzI0LjciUyA2OMKwMzknMDYuMiJX!5e0!3m2!1ses!2sar!4v1620000000000!5m2!1ses!2sar`;
+---
+
+<section id="contacto" class="section-padding relative bg-gradient-to-b from-white via-primary/30 to-primary/20 overflow-hidden">
+  <div class="blob top-20 right-[-8rem] w-80 h-80 bg-accent/10"></div>
+
+  <div class="container-custom relative">
+    <div class="text-center mb-14 max-w-2xl mx-auto">
+      <span class="eyebrow eyebrow-centered animate-on-scroll justify-center">Contacto</span>
+      <h2 class="heading-2 mt-5 mb-4 animate-on-scroll stagger-1">
+        Encontranos en <span class="text-gradient">Mendoza</span>
+      </h2>
+      <p class="text-neutral-600 text-lg animate-on-scroll stagger-2">
+        Tenemos dos sucursales para atenderte. ¡Elegí la más cercana!
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 mb-12">
+      {siteConfig.locations.map((location, index) => (
+        <div
+          class="animate-on-scroll bg-white rounded-2xl overflow-hidden border border-primary/40 shadow-sm hover:shadow-xl transition-all duration-300 group"
+          style={`transition-delay: ${index * 100}ms`}
+        >
+          <div class="relative aspect-video bg-neutral-100 overflow-hidden">
+            <iframe
+              src={index === 0 ? mapsEmbedUrl1 : mapsEmbedUrl2}
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title={`Ubicación de ${location.name}`}
+              class="grayscale group-hover:grayscale-0 transition-all duration-500"
+            ></iframe>
+            <div class="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 bg-white/95 backdrop-blur-sm rounded-full text-xs font-semibold text-secondary shadow-sm">
+              <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+              Sucursal {index + 1}
+            </div>
+          </div>
+          <div class="p-6 sm:p-7">
+            <h3 class="font-serif font-semibold text-2xl text-secondary mb-4">{location.name}</h3>
+            <ul class="space-y-3.5">
+              <li class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+                  <Icon name="lucide:map-pin" class="w-4.5 h-4.5 text-accent" />
+                </div>
+                <span class="text-neutral-600 pt-1.5">{location.address}</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+                  <Icon name="lucide:phone" class="w-4.5 h-4.5 text-accent" />
+                </div>
+                <a href={`tel:${location.phone}`} class="text-neutral-600 hover:text-secondary font-medium transition-colors">
+                  {location.phone}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 sm:gap-6 animate-on-scroll">
+      <a
+        href={siteConfig.whatsapp.link}
+        class="flex items-center gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-primary/40 lift"
+      >
+        <div class="w-12 h-12 bg-[#25D366]/12 rounded-xl flex items-center justify-center shrink-0">
+          <Icon name="lucide:message-circle" class="w-6 h-6 text-[#25D366]" />
+        </div>
+        <div>
+          <div class="font-semibold text-secondary">WhatsApp</div>
+          <div class="text-sm text-neutral-500 mt-0.5">Respondemos al instante</div>
+        </div>
+      </a>
+
+      <a
+        href={`mailto:${siteConfig.email}`}
+        class="flex items-center gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-primary/40 lift"
+      >
+        <div class="w-12 h-12 bg-accent/12 rounded-xl flex items-center justify-center shrink-0">
+          <Icon name="lucide:mail" class="w-6 h-6 text-accent" />
+        </div>
+        <div class="min-w-0">
+          <div class="font-semibold text-secondary">Email</div>
+          <div class="text-sm text-neutral-500 mt-0.5 truncate">{siteConfig.email}</div>
+        </div>
+      </a>
+
+      <a
+        href={siteConfig.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-primary/40 lift"
+      >
+        <div class="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center shrink-0">
+          <Icon name="lucide:instagram" class="w-6 h-6 text-pink-600" />
+        </div>
+        <div>
+          <div class="font-semibold text-secondary">Instagram</div>
+          <div class="text-sm text-neutral-500 mt-0.5">Seguinos para novedades</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,112 @@
+---
+import Icon from '../ui/Icon.astro';
+import { siteConfig } from '../../data/siteConfig';
+
+const navLinks = [
+  { href: '#inicio', label: 'Inicio' },
+  { href: '#beneficios', label: 'Beneficios' },
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#galeria', label: 'Galería' },
+  { href: '#resenas', label: 'Reseñas' },
+  { href: '#faq', label: 'Preguntas' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/70 backdrop-blur-md border-b border-transparent">
+  <nav class="container-custom">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="relative w-11 h-11 bg-gradient-to-br from-secondary to-[#344270] rounded-xl flex items-center justify-center shadow-md shadow-secondary/20 group-hover:scale-105 transition-transform">
+          <span class="text-white font-serif font-bold text-lg">OC</span>
+          <span class="absolute inset-0 rounded-xl ring-1 ring-white/20"></span>
+        </div>
+        <div class="hidden sm:flex flex-col leading-tight">
+          <span class="font-serif font-semibold text-secondary text-base">{siteConfig.name}</span>
+          <span class="text-[10px] text-neutral-500 tracking-[0.2em] uppercase">Mendoza</span>
+        </div>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-1 bg-white/60 backdrop-blur-sm rounded-full px-2 py-1.5 border border-primary/40 shadow-sm">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="block px-3.5 py-1.5 text-sm font-medium text-neutral-600 hover:text-secondary hover:bg-primary/40 rounded-full transition-all"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a
+          href={siteConfig.whatsapp.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary !py-2 !px-4 sm:!px-5 text-sm"
+          aria-label="Contactar por WhatsApp"
+        >
+          <Icon name="lucide:message-circle" class="w-4 h-4" />
+          <span class="hidden sm:inline">WhatsApp</span>
+        </a>
+
+        <button
+          type="button"
+          class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full bg-primary/40 hover:bg-primary text-secondary transition-colors"
+          aria-label="Abrir menú"
+          id="mobile-menu-btn"
+        >
+          <Icon name="lucide:menu" class="w-5 h-5" />
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-md border-t border-primary/30">
+    <div class="container-custom py-5">
+      <ul class="space-y-1">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="block px-4 py-3 text-neutral-700 hover:text-secondary hover:bg-primary/30 rounded-lg transition-colors font-medium"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script>
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const header = document.getElementById('site-header');
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  document.querySelectorAll('#mobile-menu a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden');
+    });
+  });
+
+  const handleScroll = () => {
+    if (window.scrollY > 24) {
+      header?.classList.add('bg-white/95', 'shadow-sm', 'border-primary/30');
+      header?.classList.remove('bg-white/70', 'border-transparent');
+    } else {
+      header?.classList.remove('bg-white/95', 'shadow-sm', 'border-primary/30');
+      header?.classList.add('bg-white/70', 'border-transparent');
+    }
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+</script>

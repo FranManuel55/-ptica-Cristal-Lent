@@ -1,0 +1,7 @@
+{
+  "title": "Sunglasses",
+  "description": "Lentes de sol con protección UV. Modelos de diseño para que protejas tu vista con estilo.",
+  "icon": "lucide:sun",
+  "featured": true,
+  "order": 3
+}

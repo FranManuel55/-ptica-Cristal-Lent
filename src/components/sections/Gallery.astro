@@ -1,0 +1,65 @@
+---
+import Icon from '../ui/Icon.astro';
+import { siteConfig } from '../../data/siteConfig';
+
+const galleryIcons = [
+  'lucide:glasses',
+  'lucide:eye',
+  'lucide:sun',
+  'lucide:microscope',
+  'lucide:circle-dot',
+  'lucide:image',
+];
+---
+
+<section id="galeria" class="section-padding bg-white relative overflow-hidden">
+  <div class="container-custom relative">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 md:mb-16">
+      <div class="max-w-xl">
+        <span class="eyebrow animate-on-scroll">Galería</span>
+        <h2 class="heading-2 mt-5 mb-4 animate-on-scroll stagger-1">
+          Conocé nuestro <span class="text-gradient">trabajo</span>
+        </h2>
+        <p class="text-neutral-600 text-lg leading-relaxed animate-on-scroll stagger-2">
+          Mirá algunas de nuestras realizaciones y el ambiente de nuestras sucursales.
+        </p>
+      </div>
+
+      <a
+        href={siteConfig.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outline self-start lg:self-auto animate-on-scroll stagger-3"
+      >
+        <Icon name="lucide:instagram" class="w-5 h-5" />
+        Ver más en Instagram
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+      {galleryIcons.map((iconName, i) => {
+        const tall = i === 0 || i === 4;
+        return (
+          <div
+            class={`relative ${tall ? 'row-span-2 aspect-[3/4]' : 'aspect-square'} rounded-2xl overflow-hidden cursor-pointer animate-on-scroll group`}
+            style={`transition-delay: ${i * 80}ms`}
+          >
+            <div class="absolute inset-0 bg-gradient-to-br from-primary via-primary/60 to-accent/30 group-hover:scale-110 transition-transform duration-700"></div>
+            <div class="absolute inset-0 dotted-bg opacity-30"></div>
+
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center text-secondary/70 group-hover:scale-110 group-hover:bg-white/50 transition-all duration-300">
+                <Icon name={iconName} class="w-7 h-7" />
+              </div>
+            </div>
+
+            <div class="absolute inset-0 bg-gradient-to-t from-secondary/80 via-secondary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+              <div class="text-white text-xs font-medium tracking-wider uppercase">Galería {i + 1}</div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

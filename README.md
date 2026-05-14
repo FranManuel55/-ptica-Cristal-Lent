@@ -1,46 +1,144 @@
-# Astro Starter Kit: Basics
+# Óptica Cristal Lent - Landing Page
 
-```sh
-npm create astro@latest -- --template basics
+Landing page de alta conversión para Óptica Cristal Lent, desarrollada con Astro 4+ y Tailwind CSS.
+
+## 🚀 Inicio rápido
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Visita `http://localhost:4321` para ver el sitio en desarrollo.
 
-## 🚀 Project Structure
+## 📁 Estructura del proyecto
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```
+src/
+├── components/
+│   ├── layout/       # Navbar, Footer, FloatingWhatsApp, BackToTop
+│   ├── sections/     # Hero, Features, About, Services, Gallery, Reviews, FAQ, Contact, CTAFinal
+│   └── ui/           # Button, Card, Container, Heading
+├── content/
+│   ├── reviews/      # Reseñas de Google Maps (JSON)
+│   ├── faq/          # Preguntas frecuentes (JSON)
+│   └── services/     # Servicios (JSON)
+├── data/
+│   └── siteConfig.ts # Configuración centralizada
+├── layouts/
+│   └── Layout.astro  # Layout principal con SEO
+├── pages/
+│   └── index.astro   # Página principal
+└── styles/
+    └── globals.css   # Estilos globales y componentes Tailwind
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## 🔧 Personalización
 
-## 🧞 Commands
+### Datos de contacto y WhatsApp
 
-All commands are run from the root of the project, from a terminal:
+Editar `src/data/siteConfig.ts`:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```typescript
+whatsapp: {
+  number: '5492610000000',  // Tu número real
+  message: 'Hola! Vi su web...',
+},
+email: 'tu@email.com',
+locations: [
+  {
+    name: 'Sucursal Ciudad',
+    address: 'Dirección completa',
+    coordinates: { lat: -32.890831, lng: -68.8409619 },
+    phone: '+54 9 261 000 0000',
+  },
+],
+googleRating: 4.8,
+reviewCount: 127,
+```
 
-## 👀 Want to learn more?
+### Logo
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Reemplazar placeholder en:
+- `src/components/layout/Navbar.astro` (línea con "PLACEHOLDER: Logo")
+- `src/components/layout/Footer.astro`
+
+### Imágenes
+
+- **Hero:** Editar `src/components/sections/Hero.astro`
+- **Galería:** Editar `src/components/sections/Gallery.astro`
+- **Sobre nosotros:** Editar `src/components/sections/About.astro`
+
+### Reseñas de Google
+
+Editar los archivos en `src/content/reviews/*.json` con reseñas reales.
+
+### FAQ
+
+Editar los archivos en `src/content/faq/*.json` con las preguntas reales.
+
+### Servicios
+
+Editar los archivos en `src/content/services/*.json` con los servicios reales.
+
+### Colores y tipografía
+
+Editar `tailwind.config.mjs` para cambiar colores, fuentes o animaciones.
+
+## 🎨 Paleta de colores
+
+| Color | Hex | Uso |
+|-------|-----|-----|
+| Primary | `#dfeaf4` | Fondos claros, secciones alternadas |
+| Secondary | `#415286` | Textos principales, footer |
+| Accent | `#91c0b9` | CTAs, elementos destacados |
+
+## 🚀 Deploy
+
+### Vercel
+
+```bash
+npm run build
+```
+
+Subir la carpeta `dist` a Vercel o conectar el repositorio.
+
+### Netlify
+
+```bash
+npm run build
+```
+
+Subir la carpeta `dist` a Netlify.
+
+## 📊 SEO y Analytics
+
+El layout incluye:
+- Meta tags Open Graph y Twitter Cards
+- JSON-LD LocalBusiness (verificar coordenadas y horarios)
+- Sitemap automático (`/sitemap-index.xml`)
+
+### Google Analytics 4
+
+Configurar en `src/data/siteConfig.ts`:
+```typescript
+analytics: {
+  ga4: 'G-XXXXXXXXXX',
+}
+```
+
+### Meta Pixel
+
+Agregar el script del Pixel en `src/layouts/Layout.astro`.
+
+## ✅ Checklist antes de producción
+
+- [ ] Reemplazar número de WhatsApp real
+- [ ] Reemplazar email real
+- [ ] Actualizar coordenadas de Google Maps
+- [ ] Agregar logo de la óptica
+- [ ] Agregar fotos reales (hero, galería, about)
+- [ ] Actualizar reseñas con datos reales
+- [ ] Actualizar FAQ con preguntas reales
+- [ ] Configurar GA4 y Meta Pixel
+- [ ] Verificar rating y cantidad de reseñas en Google

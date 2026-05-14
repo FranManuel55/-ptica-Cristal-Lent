@@ -1,23 +1,109 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/globals.css';
+import { siteConfig } from '../data/siteConfig';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = `${siteConfig.name} | Óptica en Mendoza`,
+  description = siteConfig.description,
+  image = '/images/og-image.jpg',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const jsonLdLocalBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: siteConfig.name,
+  description: siteConfig.description,
+  url: siteConfig.url,
+  telephone: siteConfig.locations[0].phone,
+  address: siteConfig.locations.map(loc => ({
+    '@type': 'PostalAddress',
+    streetAddress: loc.address.split(',')[0],
+    addressLocality: loc.address.split(',')[1]?.trim() || 'Mendoza',
+    addressRegion: 'Mendoza',
+    addressCountry: 'AR',
+  })),
+  geo: siteConfig.locations[0].coordinates,
+  openingHoursSpecification: Object.entries(siteConfig.businessHours).map(([day, hours]) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: day === 'sunday' ? 'https://schema.org/Sunday' :
+               day === 'monday' ? 'https://schema.org/Monday' :
+               day === 'tuesday' ? 'https://schema.org/Tuesday' :
+               day === 'wednesday' ? 'https://schema.org/Wednesday' :
+               day === 'thursday' ? 'https://schema.org/Thursday' :
+               day === 'friday' ? 'https://schema.org/Friday' :
+               'https://schema.org/Saturday',
+    opens: hours.split(',')[0]?.trim(),
+    closes: hours.split(',')[1]?.trim() || hours.split(',')[0]?.trim(),
+  })),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: siteConfig.googleRating,
+    reviewCount: siteConfig.reviewCount,
+  },
+  sameAs: [siteConfig.social.instagram, siteConfig.social.facebook],
+};
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, Astro.site)} />
+
+    <meta name="robots" content="index, follow" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script is:inline define:vars={{ analytics: siteConfig.analytics }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', analytics.ga4);
+    </script>
+  </head>
+
+  <body class="min-h-screen bg-white">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdLocalBusiness)} />
+    
+    <slot />
+
+    <script is:inline>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      );
+
+      document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>

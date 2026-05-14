@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<section class={`section-padding ${className}`}>
+  <div class="container-custom">
+    <slot />
+  </div>
+</section>

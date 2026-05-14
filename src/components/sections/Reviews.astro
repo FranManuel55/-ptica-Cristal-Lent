@@ -1,0 +1,86 @@
+---
+import Icon from '../ui/Icon.astro';
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../../data/siteConfig';
+
+const reviewsData = await getCollection('reviews');
+const reviews = reviewsData.sort(() => Math.random() - 0.5).slice(0, 6);
+
+function renderStars(rating: number) {
+  return Array.from({ length: 5 }, (_, i) => i < rating);
+}
+---
+
+<section id="resenas" class="section-padding relative overflow-hidden bg-gradient-to-br from-secondary via-secondary to-[#344270]">
+  <div class="absolute inset-0 opacity-[0.07]" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 28px 28px;"></div>
+  <div class="absolute top-0 left-0 w-96 h-96 bg-accent/15 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+  <div class="absolute bottom-0 right-0 w-[28rem] h-[28rem] bg-accent/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>
+
+  <div class="container-custom relative">
+    <div class="text-center mb-14 md:mb-20 max-w-2xl mx-auto">
+      <span class="eyebrow eyebrow-centered animate-on-scroll justify-center" style="color: rgb(145 192 185);">
+        Testimonios
+      </span>
+      <h2 class="heading-2 text-white mt-5 mb-6 animate-on-scroll stagger-1">
+        Lo que dicen nuestros clientes
+      </h2>
+      <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-5 py-2.5 animate-on-scroll stagger-2">
+        <div class="flex">
+          {[...Array(5)].map((_, i) => (
+            <Icon
+              name="lucide:star"
+              class={`w-4 h-4 ${i < Math.floor(siteConfig.googleRating) ? 'text-yellow-400 fill-yellow-400' : 'text-white/30'}`}
+            />
+          ))}
+        </div>
+        <span class="text-white font-semibold text-sm">{siteConfig.googleRating}</span>
+        <span class="w-px h-4 bg-white/30"></span>
+        <span class="text-white/80 text-sm">{siteConfig.reviewCount} reseñas en Google</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {reviews.map((review, index) => (
+        <article
+          class="animate-on-scroll group relative bg-white/[0.06] hover:bg-white/[0.1] backdrop-blur-md p-7 rounded-2xl border border-white/10 hover:border-accent/40 transition-all duration-300"
+          style={`transition-delay: ${index * 80}ms`}
+        >
+          <div class="absolute -top-3 left-7 text-7xl font-serif text-accent/40 leading-none select-none">"</div>
+
+          <div class="flex items-center gap-1 mb-4 relative">
+            {renderStars(review.data.rating).map((filled) => (
+              <Icon
+                name="lucide:star"
+                class={`w-4 h-4 ${filled ? 'text-yellow-400 fill-yellow-400' : 'text-white/30'}`}
+              />
+            ))}
+          </div>
+
+          <p class="text-white/90 mb-6 leading-relaxed relative">{review.data.text}</p>
+
+          <div class="flex items-center gap-3 pt-5 border-t border-white/10">
+            <div class="w-11 h-11 bg-gradient-to-br from-accent to-accent-hover rounded-full flex items-center justify-center font-serif font-bold text-white shrink-0">
+              {review.data.name.charAt(0)}
+            </div>
+            <div>
+              <div class="text-white font-semibold text-sm">{review.data.name}</div>
+              <div class="text-white/50 text-xs mt-0.5">{review.data.date}</div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="text-center mt-14 animate-on-scroll">
+      <a
+        href="https://www.google.com/maps/place/Óptica+Cristal+Lent"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-secondary font-medium rounded-full shadow-lg shadow-black/20 hover:shadow-xl hover:-translate-y-0.5 transition-all"
+      >
+        <Icon name="lucide:external-link" class="w-5 h-5" />
+        Ver todas las reseñas en Google
+      </a>
+    </div>
+  </div>
+</section>

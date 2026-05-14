@@ -1,0 +1,111 @@
+---
+import Icon from '../ui/Icon.astro';
+import { siteConfig } from '../../data/siteConfig';
+---
+
+<section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-primary/70 via-white to-accent/15 -z-10"></div>
+  <div class="absolute inset-0 grid-bg -z-10"></div>
+
+  <div class="blob top-10 right-[-6rem] w-[28rem] h-[28rem] bg-accent/25"></div>
+  <div class="blob bottom-10 left-[-8rem] w-[24rem] h-[24rem] bg-secondary/15"></div>
+
+  <div class="container-custom relative">
+    <div class="grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
+      <div class="order-2 lg:order-1">
+        <span class="eyebrow animate-on-scroll">
+          Tu salud visual en las mejores manos
+        </span>
+        <h1 class="heading-1 mt-5 mb-6 animate-on-scroll stagger-1">
+          Tu vista merece lo mejor.
+          <span class="text-gradient block sm:inline">Confiá en los expertos.</span>
+        </h1>
+        <p class="text-lg text-neutral-600 mb-9 max-w-xl leading-relaxed animate-on-scroll stagger-2">
+          Más de 20 años cuidando la visión de las familias mendocinas.
+          Lentes de prescripción, sunglasses, control de visión y mucho más.
+        </p>
+
+        <div class="flex flex-wrap gap-4 animate-on-scroll stagger-3">
+          <a href={siteConfig.whatsapp.link} class="btn-primary">
+            <Icon name="lucide:message-circle" class="w-5 h-5" />
+            Reservá tu turno
+          </a>
+          <a href="#servicios" class="btn-outline">
+            Conocé nuestros servicios
+          </a>
+        </div>
+
+        <div class="mt-14 animate-on-scroll stagger-4">
+          <div class="divider-soft mb-6 max-w-md"></div>
+          <div class="flex items-center gap-6 sm:gap-10 flex-wrap">
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-bold text-secondary leading-none">+5.000</div>
+              <div class="text-sm text-neutral-500 mt-1.5">Clientes satisfechos</div>
+            </div>
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-secondary/25 to-transparent"></div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-bold text-secondary leading-none">20+</div>
+              <div class="text-sm text-neutral-500 mt-1.5">Años de experiencia</div>
+            </div>
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-secondary/25 to-transparent"></div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-bold text-secondary leading-none">500+</div>
+              <div class="text-sm text-neutral-500 mt-1.5">Modelos de marcos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-1 lg:order-2 relative animate-on-scroll stagger-2">
+        <div class="relative">
+          <div class="absolute -top-8 -right-6 w-40 h-40 bg-accent/15 rounded-3xl rotate-12 -z-10"></div>
+          <div class="absolute -bottom-8 -left-6 w-52 h-52 bg-secondary/10 rounded-3xl -rotate-6 -z-10"></div>
+
+          <div class="relative aspect-[5/6] sm:aspect-square rounded-[2rem] overflow-hidden shadow-2xl shadow-secondary/20 bg-gradient-to-br from-secondary via-secondary/95 to-accent">
+            <div class="absolute inset-0 opacity-20 dotted-bg"></div>
+
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+              <div class="w-28 h-28 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center mb-6 border border-white/20">
+                <Icon name="lucide:glasses" class="w-14 h-14 text-white" />
+              </div>
+              <div class="font-serif font-bold text-7xl tracking-tight">OC</div>
+              <div class="mt-3 text-sm font-medium tracking-[0.3em] uppercase text-white/70">Cristal Lent</div>
+            </div>
+
+            <div class="absolute top-5 left-5 right-5 flex items-center justify-between text-white/80 text-xs font-medium">
+              <span class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Atención hoy
+              </span>
+              <span>Mendoza, AR</span>
+            </div>
+          </div>
+
+          <div class="absolute -bottom-6 left-6 sm:-left-6 bg-white rounded-2xl shadow-xl shadow-secondary/10 px-5 py-4 flex items-center gap-3 border border-primary/40">
+            <div class="w-10 h-10 rounded-full bg-accent/15 flex items-center justify-center">
+              <Icon name="lucide:shield-check" class="w-5 h-5 text-accent" />
+            </div>
+            <div>
+              <div class="text-xs text-neutral-500">Certificados</div>
+              <div class="text-sm font-semibold text-secondary">Ópticos universitarios</div>
+            </div>
+          </div>
+
+          <div class="absolute -top-4 -right-2 sm:-right-6 bg-white rounded-2xl shadow-xl shadow-secondary/10 px-4 py-3 flex items-center gap-2 border border-primary/40">
+            <div class="flex">
+              {[...Array(5)].map(() => (
+                <Icon name="lucide:star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
+              ))}
+            </div>
+            <span class="text-sm font-semibold text-secondary">{siteConfig.googleRating}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-secondary/40">
+    <span class="text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+    <div class="w-px h-10 bg-gradient-to-b from-secondary/30 to-transparent"></div>
+  </div>
+</section>
